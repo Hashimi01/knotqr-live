@@ -5,7 +5,7 @@ import type { ChainNode } from "@/components/ChainDisplay";
 import type { UserProfile } from "@/components/me/ProfileHeader";
 import type { CountryCount } from "@/components/me/CountriesSection";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
-import { friendlyAuthError, startGoogleSignIn, syncGoogleProfile } from "@/lib/auth";
+import { friendlyAuthError, signInAsGuest as guestSignIn, startGoogleSignIn, syncGoogleProfile } from "@/lib/auth";
 
 export function useProfile(
   viaCode: string | null,
@@ -113,13 +113,12 @@ export function useProfile(
     }
   }, []);
 
-  const signInAsGuest = useCallback(async () => {
+  const signInAsGuest = useCallback(async (name = "") => {
     setError(null);
     setSigningIn(true);
     try {
-      const supabase = getSupabase();
-      const { data, error: authErr } = await supabase.auth.signInAnonymously();
-      if (authErr) throw authErr;
+      const user = await guestSignIn(name);
+      const data = { user };
       if (data.user) {
         setUserId(data.user.id);
         setIsAnonymous(true);

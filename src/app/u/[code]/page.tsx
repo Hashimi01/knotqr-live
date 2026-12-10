@@ -3,7 +3,8 @@
 import React from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, LogIn, QrCode } from "lucide-react";
+import { ArrowRight, QrCode } from "lucide-react";
+import { QuickJoin } from "@/components/auth/QuickJoin";
 import { Navbar } from "@/components/Navbar";
 import { ChainDisplay } from "@/components/ChainDisplay";
 import { ConnectionGlobe } from "@/components/globe/ConnectionGlobe";
@@ -68,50 +69,21 @@ export default function ConnectPersonPage() {
             }
           />
         ) : needsAuth && target ? (
-          <Card className="text-center py-8 px-6 space-y-6">
-            <Avatar
-              name={target.display_name}
-              avatarUrl={target.avatar_url}
-              size="xl"
-              highlighted
-              className="mx-auto"
-            />
-            <div className="space-y-2">
-              <h1 className="text-heading font-bold text-zinc-50">
-                Connect with {target.display_name}
-              </h1>
-              <p className="text-body text-zinc-400">
-                <span aria-hidden="true">{countryToFlag(target.country)}</span>{" "}
-                {target.city || target.country} · Join in one tap to see how
-                you&apos;re connected.
-              </p>
-            </div>
-            {errorMsg && (
-              <p role="alert" className="text-body text-rose-500">
-                {errorMsg}
-              </p>
-            )}
-            <div className="space-y-3">
-              <Button
-                variant="primary"
-                size="lg"
-                loading={signingIn}
-                onClick={joinWithGoogle}
-                iconLeft={<LogIn aria-hidden="true" />}
-              >
-                Sign in with Google
-              </Button>
-              <Button
-                variant="secondary"
-                size="lg"
-                loading={signingIn}
-                onClick={joinAsGuest}
-                iconLeft={<LogIn aria-hidden="true" />}
-              >
-                Join as guest
-              </Button>
-            </div>
-          </Card>
+          <QuickJoin
+            signingIn={signingIn}
+            error={errorMsg}
+            onJoin={joinAsGuest}
+            onGoogle={joinWithGoogle}
+            header={
+              <>
+                <Avatar name={target.display_name} avatarUrl={target.avatar_url} size="xl" highlighted className="mx-auto" />
+                <h1 className="text-heading font-bold text-zinc-50" dir="auto">Connect with {target.display_name}</h1>
+                <p className="text-body text-zinc-400">
+                  <span aria-hidden="true">{countryToFlag(target.country)}</span> {target.city || target.country} · See how you are connected.
+                </p>
+              </>
+            }
+          />
         ) : status === "self" ? (
           <Card className="text-center py-10 px-6 flex flex-col items-center gap-4">
             <QrCode className="w-12 h-12 text-knot-emerald" aria-hidden="true" />

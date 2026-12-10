@@ -129,7 +129,7 @@ export function ProfileHeader({
             className="w-full sm:w-auto"
             iconLeft={<LogIn aria-hidden="true" />}
           >
-            Sign in with Google to use your photo
+            Add your Google photo
           </Button>
         </div>
       )}

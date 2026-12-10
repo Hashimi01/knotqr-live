@@ -18,6 +18,8 @@ export async function startGoogleSignIn(): Promise<void> {
 }
 
 export function friendlyAuthError(message: string): string {
+  if (/anonymous sign-ins are disabled/i.test(message)) return "Quick join is turned off right now. Try Google.";
+  if (/rate limit|too many/i.test(message)) return "Too many people joining at once. Try again in a few seconds.";
   if (/provider is not enabled|unsupported provider/i.test(message)) {
     return "Google sign-in is not available right now. Continue as guest.";
   }
@@ -36,4 +38,21 @@ export async function syncGoogleProfile(user: User, profile: { avatar_url?: stri
   if (name && /^(Builder|Guest)/i.test(profile.display_name)) values.display_name = name.slice(0, 40);
   const { data } = await getSupabase().from("profiles").update(values).eq("id", user.id).select("*").single();
   return data;
+}
+
+const NAME_KEY = "knot.name";
+
+export function rememberedName(): string {
+  try { return window.localStorage.getItem(NAME_KEY) ?? ""; } catch { return ""; }
+}
+
+/** One-tap join: anonymous Supabase user whose profile is created with this name by handle_new_user(). */
+export async function signInAsGuest(name: string) {
+  const clean = name.trim().slice(0, 40);
+  try { if (clean) window.localStorage.setItem(NAME_KEY, clean); } catch { /* private mode */ }
+  const { data, error } = await getSupabase().auth.signInAnonymously(
+    clean ? { options: { data: { full_name: clean } } } : undefined
+  );
+  if (error) throw new Error(friendlyAuthError(error.message));
+  return data.user;
 }

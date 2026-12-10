@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChainNode } from "@/components/ChainDisplay";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
-import { startGoogleSignIn } from "@/lib/auth";
+import { signInAsGuest, startGoogleSignIn } from "@/lib/auth";
 
 export interface TargetProfile {
   display_name: string;
@@ -90,14 +90,12 @@ export function useConnectPerson(code: string) {
     loadPage();
   }, [loadPage]);
 
-  const joinAsGuest = useCallback(async () => {
+  const joinAsGuest = useCallback(async (name = "") => {
     setSigningIn(true);
     setErrorMsg(null);
     try {
-      const supabase = getSupabase();
-      const { data, error } = await supabase.auth.signInAnonymously();
-      if (error) throw error;
-      if (data.user) {
+      const user = await signInAsGuest(name);
+      if (user) {
         setNeedsAuth(false);
         await executeScan();
       }

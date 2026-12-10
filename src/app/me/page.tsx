@@ -8,7 +8,8 @@ import { ConnectionGlobe } from "@/components/globe/ConnectionGlobe";
 import { ProfileHeader } from "@/components/me/ProfileHeader";
 import { PersonalQrCard } from "@/components/me/PersonalQrCard";
 import { CountriesSection } from "@/components/me/CountriesSection";
-import { GuestJoinCard } from "@/components/me/GuestJoinCard";
+import { QuickJoin } from "@/components/auth/QuickJoin";
+import { QrCode } from "lucide-react";
 import { Card, ErrorState, Skeleton, Tabs, Toast, useToast } from "@/components/ui";
 import { FriendsList } from "@/components/me/FriendsList";
 import { CapsulesTable } from "@/components/me/CapsulesTable";
@@ -64,11 +65,18 @@ function MeContent() {
         ) : !isSupabaseConfigured ? (
           <ErrorState message="Supabase is not configured in this environment." />
         ) : !userId || !profile ? (
-          <GuestJoinCard
+          <QuickJoin
             signingIn={signingIn}
             error={error}
-            onGoogleJoin={signInWithGoogle}
-            onGuestJoin={signInAsGuest}
+            onJoin={signInAsGuest}
+            onGoogle={signInWithGoogle}
+            header={
+              <>
+                <QrCode className="w-12 h-12 text-knot-emerald mx-auto" aria-hidden="true" />
+                <h1 className="text-heading font-bold text-zinc-50">{viaCode ? "One step to see your connection" : "Get your Knot"}</h1>
+                <p className="text-body text-zinc-400">Your personal QR, your friends and your messages. No password.</p>
+              </>
+            }
           />
         ) : (
           <>

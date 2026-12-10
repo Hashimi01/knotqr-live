@@ -12,7 +12,7 @@ import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 export default function HomePage() {
   const [message, setMessage] = useState("");
   const [requireCrowd, setRequireCrowd] = useState(true);
-  const [crowdTarget, setCrowdTarget] = useState(5);
+  const [crowdTarget, setCrowdTarget] = useState(3);
   const [livePresence, setLivePresence] = useState(true);
   const [requireTime, setRequireTime] = useState(false);
   const [unlockAtIso, setUnlockAtIso] = useState("");
@@ -142,6 +142,11 @@ export default function HomePage() {
             stageUrl={stageUrl!}
             onReset={handleReset}
             onCopied={() => showToast("Link copied")}
+            conditions={[
+              ...(requireCrowd ? [`Needs ${crowdTarget} scans${livePresence ? " · live" : ""}`] : []),
+              ...(requireTime && unlockAtIso ? [`Opens at ${new Date(unlockAtIso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`] : []),
+              ...(requireOnce ? ["Read once"] : []),
+            ]}
           />
         )}
       </main>

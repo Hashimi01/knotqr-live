@@ -100,10 +100,11 @@ export function CreateCapsuleForm({
         >
           Unlock when…
         </h2>
+        <p className="text-body text-zinc-400 -mt-1">Example: it opens for everyone when 3 people have scanned it. Add a time or read-once lock if you like.</p>
 
         <ToggleCard
           icon={<Users aria-hidden="true" />}
-          title="A crowd scans it"
+          title="A crowd scans it (recommended)"
           description="Opens when enough people scan together"
           checked={requireCrowd}
           onChange={onRequireCrowdChange}

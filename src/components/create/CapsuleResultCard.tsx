@@ -10,6 +10,7 @@ export interface CapsuleResultCardProps {
   stageUrl: string;
   onReset: () => void;
   onCopied: () => void;
+  conditions: string[];
 }
 
 export function CapsuleResultCard({
@@ -17,6 +18,7 @@ export function CapsuleResultCard({
   stageUrl,
   onReset,
   onCopied,
+  conditions,
 }: CapsuleResultCardProps) {
   const [copied, setCopied] = useState(false);
 
@@ -37,7 +39,22 @@ export function CapsuleResultCard({
         Capsule locked
       </Badge>
 
+      {conditions.length > 0 && (
+        <div className="flex flex-wrap justify-center gap-2">
+          {conditions.map((c) => <Badge key={c} variant="amber">{c}</Badge>)}
+        </div>
+      )}
+
       <QrCard value={url} size={280} alt="Capsule QR code" />
+
+      <ol className="w-full text-left space-y-2">
+        {["Scan this QR on two phones (or more).", "Watch the live counter climb.", "Everyone sees the message when the lock opens."].map((s, i) => (
+          <li key={s} className="flex gap-3 items-start text-body text-zinc-300">
+            <span className="w-7 h-7 shrink-0 rounded-full bg-knot-emerald/15 text-knot-emerald inline-flex items-center justify-center text-label font-bold">{i + 1}</span>
+            {s}
+          </li>
+        ))}
+      </ol>
 
       <div className="w-full space-y-2 text-left">
         <p className="text-label text-zinc-400">Shareable link</p>
@@ -73,9 +90,10 @@ export function CapsuleResultCard({
           className={getButtonClasses({ variant: "primary", size: "lg" })}
         >
           <MonitorPlay className="w-5 h-5 shrink-0" aria-hidden="true" />
-          <span>Open stage view</span>
+          <span>Open on a projector</span>
         </a>
 
+        <p className="text-label text-zinc-400">Big QR and live counter for the whole room. The counter starts when the first phone scans.</p>
         <Button
           variant="ghost"
           size="md"

@@ -13,7 +13,7 @@ OUT of scope:
 - Friend requests / accept-reject screens. Scanning a personal code links both people directly.
 - Multi-language UI, i18n libraries. UI is English only; user text may be any language (`dir="auto"` on message text).
 - Admin links, reporting, word filters, cookies, bot checks.
-- New dependencies. Allowed: next, react, @supabase/supabase-js, qrcode, lucide-react, tailwind.
+- New dependencies. Allowed: next, react, @supabase/supabase-js, qrcode, lucide-react, tailwind, react-globe.gl (WebGL globe, loaded only where the globe shows; SVG globe is the fallback).
 
 ## UI rules
 1. **Mobile first, one job per screen.** Each page has ONE primary action, full-width, at least 48px tall, in the thumb zone. No secondary buttons competing with it.

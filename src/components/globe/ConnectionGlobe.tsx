@@ -3,7 +3,22 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { Avatar, Button, Card, ChipButton, Skeleton } from "@/components/ui";
+import dynamic from "next/dynamic";
 import { GlobeSvg } from "./GlobeSvg";
+
+const GlobeGL = dynamic(() => import("./GlobeGL"), {
+  ssr: false,
+  loading: () => <Skeleton className="w-full max-w-[420px] aspect-square mx-auto rounded-full" />,
+});
+
+function hasWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
 import { countryName, loadWorld, placeOf, type Country } from "@/lib/globe";
 import { countryToFlag } from "@/lib/utils";
 import type { ChainNode } from "@/components/ChainDisplay";
@@ -27,11 +42,13 @@ export function ConnectionGlobe({ degrees, chain }: ConnectionGlobeProps) {
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [webgl, setWebgl] = useState(false);
   const nodes = useMemo(() => chain ?? [], [chain]);
   const last = nodes.length - 1;
 
   useEffect(() => {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setWebgl(hasWebGL());
     loadWorld().then(setWorld, () => setFailed(true));
   }, []);
 
@@ -66,6 +83,8 @@ export function ConnectionGlobe({ degrees, chain }: ConnectionGlobeProps) {
         <p className="text-body text-zinc-400 text-center">The map could not load. Your chain is below.</p>
       ) : !world ? (
         <Skeleton className="w-full max-w-[420px] aspect-square mx-auto rounded-full" />
+      ) : webgl ? (
+        <GlobeGL world={world} places={places} countries={countryCodes} step={step} labels={names} onUserDrag={stopPlaying} />
       ) : (
         <GlobeSvg world={world} places={places} countries={countryCodes} step={step}
           labels={names} reducedMotion={reducedMotion} onUserDrag={stopPlaying} />

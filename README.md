@@ -2,7 +2,10 @@
 
 **One QR. Secrets that wait for the room.**
 
-KnotQR turns a single QR code into a shared moment. A message is locked until enough people in the room scan it, until a set time, or until the first person reads it. A second QR, your personal one, shows on a 3D globe how you are connected to anyone, hop by hop across countries.
+KnotQR answers two questions with a QR code:
+
+- **Are you connected to this stranger?** Scan anyone's personal QR and a 3D globe reveals the hidden chain of friends linking you, hop by hop, across countries.
+- **Can a room unlock a secret together?** A message stays locked until enough people in the room scan it, until a set time, or until the first person reads it.
 
 - **Live demo:** https://knotqr-live.vercel.app
 - **Try it in 30 seconds:** https://knotqr-live.vercel.app/sample (simulated, no setup)
@@ -11,6 +14,16 @@ KnotQR turns a single QR code into a shared moment. A message is locked until en
 ---
 
 ## Why
+
+### 1. Are you connected to anyone in the world?
+
+You probably know someone who knows someone who knows a stranger on the other side of the planet. The "six degrees of separation" idea says that any two people on Earth are linked by a short chain of acquaintances. KnotQR makes that chain **visible**.
+
+Every person gets a personal QR. When two people scan each other, they become linked. When you scan a stranger's code, KnotQR searches the network of friendships for the shortest path between you, then draws it on a 3D globe: *you (Nouakchott) → a friend in Paris → her colleague in Casablanca → his cousin in Tokyo → the stranger in Seoul.*
+
+Each meeting at an event adds a new link, so the network grows and the chains between strangers get shorter. A random encounter becomes a story: "we were only 3 people apart."
+
+### 2. Secrets that wait for the room
 
 Events, classrooms and meetups all have the same problem: a link shared in the room reaches people one by one, with no feeling that the room is doing something together. KnotQR makes the room the key. The capsule opens on every phone at the same second, when the crowd is actually there.
 

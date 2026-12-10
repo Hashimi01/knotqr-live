@@ -38,7 +38,7 @@ export function CapsulesTable({ capsules, onCopy }: { capsules: MyCapsule[] | nu
         icon={<Mail className="w-8 h-8" aria-hidden />}
         title="No messages yet"
         description="Messages you create while signed in appear here."
-        action={<a href="/" className={getButtonClasses({ variant: "primary", size: "md" })}>Create a message</a>}
+        action={<a href="/create" className={getButtonClasses({ variant: "primary", size: "md" })}>Create a message</a>}
       />
     );
   }

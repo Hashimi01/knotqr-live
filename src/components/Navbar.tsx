@@ -24,9 +24,9 @@ export function Navbar() {
 
         <nav aria-label="Main navigation" className="flex items-center gap-2">
           <Link
-            href="/"
+            href="/create"
             className={`min-h-11 px-3.5 inline-flex items-center rounded-md text-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-knot-emerald/60 ${
-              pathname === "/"
+              pathname === "/create"
                 ? "bg-zinc-900 text-zinc-50 border border-zinc-800"
                 : "text-zinc-400 hover:text-zinc-50 border border-transparent"
             }`}

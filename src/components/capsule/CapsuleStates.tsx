@@ -159,7 +159,7 @@ export function CapsuleStates({
           </p>
         </div>
         <Link
-          href="/"
+          href="/create"
           className={getButtonClasses({ variant: "secondary", size: "md" })}
         >
           Lock a new message

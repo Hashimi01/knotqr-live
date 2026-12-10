@@ -29,7 +29,7 @@ export function QuickJoin({ header, signingIn, error, onJoin, onGoogle }: QuickJ
           if (!signingIn) onJoin(name);
         }}
       >
-        <Field label="Your name" htmlFor="quick-name" helper="Shown to people you connect with" error={error ?? undefined}>
+        <Field label="Your name" htmlFor="quick-name" helper="No password, no account setup. Your name is only shown to people you connect with." error={error ?? undefined}>
           <TextInput
             id="quick-name"
             autoFocus
@@ -53,9 +53,9 @@ export function QuickJoin({ header, signingIn, error, onJoin, onGoogle }: QuickJ
       </div>
 
       <Button variant="secondary" size="lg" disabled={signingIn} onClick={onGoogle} iconLeft={<GoogleMark />}>
-        Continue with Google
+        Save my profile with Google
       </Button>
-      <p className="text-label text-zinc-400 text-center">Google adds your photo. You can add it later too.</p>
+      <p className="text-label text-zinc-400 text-center">Keeps your friends on any device and adds your photo.</p>
     </Card>
   );
 }

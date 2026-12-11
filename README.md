@@ -47,7 +47,9 @@ Events, classrooms and meetups all have the same problem: a link shared in the r
 2. Open **"Open on a projector"** on a laptop, or show the QR on screen.
 3. Scan it with 2 or 3 phones and watch the counter. The message appears everywhere at once.
 
-To see the globe, open `/me`, join with your name, and scan a friend's personal QR. Demo people from 40 cities are seeded (codes `demo101` to `demo140`) so chains are visible right away.
+No time? Open https://knotqr-live.vercel.app/globe-demo: a real shortest-path search across the seeded demo network, from Nouadhibou to Buenos Aires.
+
+To see your own chain, open `/me`, join with your name, and scan a friend's personal QR. Demo people from 40 cities are seeded (codes `demo101` to `demo140`) so chains are visible right away.
 
 ## Security model
 
@@ -83,6 +85,7 @@ Key Postgres functions:
 | `scan_person` | connects two people |
 | `find_chain` | breadth-first search over friendships, at most 6 hops |
 | `my_capsules` / `my_friends` | dashboard data, authenticated only |
+| `demo_chain` | read-only BFS limited to seeded demo profiles, for `/globe-demo` |
 
 ## Tech stack
 
@@ -122,6 +125,7 @@ Only the public anon key is used. The service role key is never needed.
 | `/create` | Create a capsule |
 | `/c/[id]#k=…` | Scan / unlock a capsule (add `?show=1` for the projector view) |
 | `/sample` | Simulated unlock demo |
+| `/globe-demo` | Read-only shortest chain across the seeded demo network |
 | `/me` | Personal QR, friends, capsules |
 | `/u/[code]` | Someone's personal QR: connect and see the chain |
 
@@ -132,7 +136,7 @@ src/app/          routes (landing, create, c/[id], me, u/[code], sample)
 src/components/   ui kit, capsule, create, globe, me, auth, landing
 src/hooks/        useProfile, useConnectPerson, useDashboard, …
 src/lib/          crypto.ts, globe.ts, auth.ts, supabase.ts
-supabase/         migrations v1–v4, all-in-one.sql, seeds
+supabase/         migrations v1–v5, all-in-one.sql, seeds
 ```
 
 ## Roadmap

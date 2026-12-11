@@ -27,6 +27,7 @@ export default function SamplePage() {
           <Badge variant="amber">Demo · simulated scans</Badge>
           <h1 className="text-heading font-bold">This is what the room sees</h1>
           <p className="text-body text-zinc-400">A capsule that needs {TARGET} people. Each tick is a new phone scanning the QR.</p>
+          <p className="text-body text-zinc-300">Watch the counter fill automatically — no scanning needed.</p>
         </div>
 
         <Card variant={open ? "emerald" : "default"} className="text-center space-y-5" aria-live="polite">
@@ -41,14 +42,20 @@ export default function SamplePage() {
             <div className="h-full bg-knot-emerald transition-all duration-700" style={{ width: `${(Math.min(count, TARGET) / TARGET) * 100}%` }} />
           </div>
           {open ? (
-            <p className="text-title font-semibold animate-node-pop">“Welcome, team. The Wi-Fi password is on the back of your badge.”</p>
+            <div className="space-y-2 animate-node-pop">
+            <p className="text-title font-semibold">“Welcome, team. The Wi-Fi password is on the back of your badge.”</p>
+            <p className="text-label text-knot-emerald">Demo complete — this is what every phone sees when the lock opens.</p>
+            </div>
           ) : (
             <p className="text-body text-zinc-400">Waiting for {TARGET - count} more…</p>
           )}
         </Card>
 
         <div className="flex flex-col gap-3">
-          <Link href="/create" className={getButtonClasses({ variant: "primary", size: "lg" })}>Create a real capsule</Link>
+          <Link href="/create" className={getButtonClasses({ variant: open ? "primary" : "secondary", size: "lg" })}>Create your own</Link>
+          {open && (
+            <Link href="/globe-demo" className={getButtonClasses({ variant: "secondary", size: "lg" })}>Try the 3D globe demo</Link>
+          )}
           <Button variant="ghost" size="md" onClick={() => setRun((r) => r + 1)} iconLeft={<RotateCcw className="w-4 h-4" />}>Replay demo</Button>
         </div>
       </main>

@@ -24,11 +24,11 @@ export default function Landing() {
     <div className="min-h-screen bg-zinc-950 text-zinc-50 flex flex-col">
       <Navbar />
       <main className="flex-1 w-full max-w-3xl mx-auto px-4">
-        <section className="pt-12 pb-10 sm:pt-20 text-center space-y-6 animate-node-pop">
+        <section className="pt-8 pb-10 sm:pt-20 text-center space-y-6 animate-node-pop">
           <p className="inline-flex items-center gap-2 h-9 px-3 rounded-full border border-zinc-800 text-label text-zinc-400">
             <Zap className="w-4 h-4 text-knot-emerald" aria-hidden /> Built with Supabase · Builder Day Nouakchott
           </p>
-          <h1 className="text-display sm:text-hero font-bold tracking-tight leading-none">
+          <h1 className="text-[1.625rem] min-[400px]:text-[1.75rem] sm:text-hero font-bold tracking-tight leading-tight sm:leading-none">
             Together in one room.<br />
             <span className="text-knot-emerald">Connected across the world.</span>
           </h1>
@@ -58,7 +58,7 @@ export default function Landing() {
         </section>
 
         <section aria-labelledby="demo" className="pb-14 space-y-4">
-          <h2 id="demo" className="text-heading font-bold text-center">Six people. Four countries. One chain.</h2>
+          <h2 id="demo" className="text-heading font-bold text-center">Six people. Five countries. One chain.</h2>
           <p className="text-body text-zinc-400 text-center">Drag the globe, zoom in, tap a step.</p>
           <DemoGlobe />
         </section>

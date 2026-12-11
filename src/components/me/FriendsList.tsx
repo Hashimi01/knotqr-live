@@ -1,6 +1,7 @@
 import React from "react";
 import { Users } from "lucide-react";
-import { Avatar, Card, EmptyState, Skeleton } from "@/components/ui";
+import Link from "next/link";
+import { Avatar, Card, EmptyState, Skeleton, getButtonClasses } from "@/components/ui";
 import { countryToFlag } from "@/lib/utils";
 import type { Friend } from "@/hooks/useDashboard";
 
@@ -18,6 +19,7 @@ export function FriendsList({ friends }: { friends: Friend[] | null }) {
         icon={<Users className="w-8 h-8" aria-hidden />}
         title="No friends yet"
         description="Scan someone's code, or let them scan yours."
+        action={<Link href="/globe-demo" className={getButtonClasses({ variant: "secondary", size: "md" })}>Try the 3D globe demo</Link>}
       />
     );
   }

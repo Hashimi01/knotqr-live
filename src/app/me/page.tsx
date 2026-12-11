@@ -58,6 +58,7 @@ function MeContent() {
       <main className="flex-1 w-full max-w-xl mx-auto px-4 py-8 sm:py-12 space-y-6">
         {loading ? (
           <Card className="space-y-4 py-8" aria-busy="true">
+            <p className="text-body text-zinc-400">Loading your profile…</p>
             <Skeleton className="w-24 h-24 rounded-full" />
             <Skeleton className="h-7 w-48" />
             <Skeleton className="h-5 w-64" />
@@ -73,8 +74,8 @@ function MeContent() {
             header={
               <>
                 <QrCode className="w-12 h-12 text-knot-emerald mx-auto" aria-hidden="true" />
-                <h1 className="text-heading font-bold text-zinc-50">{viaCode ? "One step to see your connection" : "Get your Knot"}</h1>
-                <p className="text-body text-zinc-400">Your personal QR, your friends and your messages. No password.</p>
+                <h1 className="text-heading font-bold text-zinc-50">{viaCode ? "One step to see your connection" : "Create your personal QR"}</h1>
+                <p className="text-body text-zinc-400">Enter your name to get your personal QR. To see a connection, scan someone's QR or let them scan yours.</p>
               </>
             }
           />

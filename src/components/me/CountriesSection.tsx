@@ -3,7 +3,8 @@
 import React from "react";
 import { MapPin, Users } from "lucide-react";
 import { ConnectionMap, MapNode } from "@/components/ConnectionMap";
-import { Badge, Card, EmptyState } from "@/components/ui";
+import Link from "next/link";
+import { Badge, Card, EmptyState, getButtonClasses } from "@/components/ui";
 import { COUNTRIES, countryToFlag } from "@/lib/utils";
 import type { UserProfile } from "./ProfileHeader";
 
@@ -24,6 +25,7 @@ export function CountriesSection({ profile, countries }: CountriesSectionProps) 
         icon={<Users aria-hidden="true" />}
         title="No connections yet"
         description="Share your QR or scan someone else's to map your countries."
+        action={<Link href="/globe-demo" className={getButtonClasses({ variant: "secondary", size: "md" })}>Try the 3D globe demo</Link>}
       />
     );
   }

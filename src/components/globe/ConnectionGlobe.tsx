@@ -26,9 +26,12 @@ import type { ChainNode } from "@/components/ChainDisplay";
 export interface ConnectionGlobeProps {
   degrees: number | null;
   chain: ChainNode[] | null;
+  /** Demo network: describe hops between two other people, not "you". */
+  demo?: boolean;
 }
 
-function relation(i: number, last: number, country: string) {
+function relation(i: number, last: number, country: string, demo = false) {
+  if (demo) return i === 0 ? `Start · ${country}` : i === last ? `Destination · ${country}` : `Friend of the previous person · ${country}`;
   if (i === 0) return "You";
   if (i === last) return `The person you scanned · ${country}`;
   if (i === 1) return `Your friend in ${country}`;
@@ -36,7 +39,7 @@ function relation(i: number, last: number, country: string) {
   return `Next link in ${country}`;
 }
 
-export function ConnectionGlobe({ degrees, chain }: ConnectionGlobeProps) {
+export function ConnectionGlobe({ degrees, chain, demo = false }: ConnectionGlobeProps) {
   const [world, setWorld] = useState<Country[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [step, setStep] = useState(0);
@@ -76,7 +79,7 @@ export function ConnectionGlobe({ degrees, chain }: ConnectionGlobeProps) {
         <p className="text-display font-bold tabular-nums text-knot-emerald">
           {degrees === null ? "Not connected yet" : degrees === 1 ? "1 degree" : `${degrees} degrees`}
         </p>
-        <p className="text-body text-zinc-400">{degrees === null ? "You are now linked. Scan more people to grow your map." : "between you and this person"}</p>
+        <p className="text-body text-zinc-400">{degrees === null ? "You are now linked. Scan more people to grow your map." : demo ? "between these two people" : "between you and this person"}</p>
       </div>
 
       {failed ? (
@@ -96,7 +99,7 @@ export function ConnectionGlobe({ degrees, chain }: ConnectionGlobeProps) {
           <p className="text-label text-zinc-400">Step {step + 1} of {nodes.length}</p>
           <p className="text-title font-semibold truncate" dir="auto">{node.name}</p>
           <p className="text-body text-zinc-400 truncate">
-            {countryToFlag(node.country)} {relation(step, last, cName(node.country))}{node.city ? ` · ${node.city}` : ""}
+            {countryToFlag(node.country)} {relation(step, last, cName(node.country), demo)}{node.city ? ` · ${node.city}` : ""}
           </p>
         </div>
       </div>

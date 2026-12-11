@@ -1,5 +1,6 @@
 "use client";
 
+import { buildSteps, formatOpenTime } from "@/lib/capsuleSteps";
 import React, { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { CreateCapsuleForm, MAX_MESSAGE_LENGTH } from "@/components/create/CreateCapsuleForm";
@@ -143,10 +144,15 @@ export default function HomePage() {
             onReset={handleReset}
             onCopied={() => showToast("Link copied")}
             conditions={[
-              ...(requireCrowd ? [`Needs ${crowdTarget} scans${livePresence ? " · live" : ""}`] : []),
-              ...(requireTime && unlockAtIso ? [`Opens at ${new Date(unlockAtIso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`] : []),
+              ...(requireCrowd ? [`Needs ${crowdTarget} scan${crowdTarget === 1 ? "" : "s"}${livePresence ? " · live" : ""}`] : []),
+              ...(requireTime && unlockAtIso ? [`Opens at ${formatOpenTime(unlockAtIso)}`] : []),
               ...(requireOnce ? ["Read once"] : []),
             ]}
+            steps={buildSteps({
+              crowd: requireCrowd ? crowdTarget : null,
+              time: requireTime && unlockAtIso ? formatOpenTime(unlockAtIso) : null,
+              readOnce: requireOnce,
+            })}
           />
         )}
       </main>

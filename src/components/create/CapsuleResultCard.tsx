@@ -11,6 +11,7 @@ export interface CapsuleResultCardProps {
   onReset: () => void;
   onCopied: () => void;
   conditions: string[];
+  steps: string[];
 }
 
 export function CapsuleResultCard({
@@ -19,6 +20,7 @@ export function CapsuleResultCard({
   onReset,
   onCopied,
   conditions,
+  steps,
 }: CapsuleResultCardProps) {
   const [copied, setCopied] = useState(false);
 
@@ -45,10 +47,12 @@ export function CapsuleResultCard({
         </div>
       )}
 
+      <p className="text-title font-semibold">Your capsule is ready. Show this QR on a screen or share the link.</p>
+
       <QrCard value={url} size={280} alt="Capsule QR code" />
 
       <ol className="w-full text-left space-y-2">
-        {["Scan this QR on two phones (or more).", "Watch the live counter climb.", "Everyone sees the message when the lock opens."].map((s, i) => (
+        {steps.map((s, i) => (
           <li key={s} className="flex gap-3 items-start text-body text-zinc-300">
             <span className="w-7 h-7 shrink-0 rounded-full bg-knot-emerald/15 text-knot-emerald inline-flex items-center justify-center text-label font-bold">{i + 1}</span>
             {s}

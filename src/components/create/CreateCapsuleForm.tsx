@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { Clock, Flame, Lock, Users } from "lucide-react";
+import React, { useState } from "react";
+import { ChevronDown, Clock, Flame, Lock, Users } from "lucide-react";
 import {
   Button,
   Card,
@@ -54,6 +54,8 @@ export function CreateCapsuleForm({
   error,
   onSubmit,
 }: CreateCapsuleFormProps) {
+  const [showOptional, setShowOptional] = useState(requireTime || requireOnce);
+  const optionalOpen = showOptional || requireTime || requireOnce;
   const trimmed = message.trim();
   const hasCondition = requireCrowd || requireTime || requireOnce;
 
@@ -109,8 +111,7 @@ export function CreateCapsuleForm({
           checked={requireCrowd}
           onChange={onRequireCrowdChange}
         >
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
               <span className="text-body font-medium text-zinc-300">
                 People needed
               </span>
@@ -121,20 +122,37 @@ export function CreateCapsuleForm({
                 max={500}
                 label="People needed"
               />
-            </div>
-
-            <Switch
-              checked={livePresence}
-              onChange={onLivePresenceChange}
-              label="Live: re-lock if someone leaves"
-              description="Devices must stay active on the page"
-            />
           </div>
         </ToggleCard>
 
+        <Button
+          type="button"
+          variant="ghost"
+          size="md"
+          onClick={() => setShowOptional((v) => !v)}
+          aria-expanded={optionalOpen}
+          aria-controls="optional-rules"
+
+        >
+          Add optional rules
+          <ChevronDown className={optionalOpen ? "w-4 h-4 rotate-180 transition" : "w-4 h-4 transition"} aria-hidden="true" />
+        </Button>
+
+        <div id="optional-rules" hidden={!optionalOpen} className="space-y-3">
+        {requireCrowd && (
+          <Card>
+            <Switch
+              checked={livePresence}
+              onChange={onLivePresenceChange}
+              label="Re-lock if someone leaves"
+              description="Devices must stay active on the page"
+            />
+          </Card>
+        )}
+
         <ToggleCard
           icon={<Clock aria-hidden="true" />}
-          title="At a set time"
+          title="Unlock at a specific time"
           description="Stays sealed until your chosen local time"
           checked={requireTime}
           onChange={onRequireTimeChange}
@@ -159,6 +177,7 @@ export function CreateCapsuleForm({
             </span>
           </p>
         </ToggleCard>
+        </div>
       </section>
 
       {error && (

@@ -29,17 +29,17 @@ export default function Landing() {
             <Zap className="w-4 h-4 text-knot-emerald" aria-hidden /> Built with Supabase · Builder Day Nouakchott
           </p>
           <h1 className="text-display sm:text-hero font-bold tracking-tight leading-none">
-            Unlock a secret together<br />
-            <span className="text-knot-emerald">— or see how you&apos;re connected.</span>
+            Together in one room.<br />
+            <span className="text-knot-emerald">Connected across the world.</span>
           </h1>
           <p className="text-title text-zinc-400 max-w-xl mx-auto">
-            Use KnotQR in two ways: open one message when the whole group scans, or discover the chain of friends linking you to someone.
+            Scan together to unlock an encrypted secret — and trace the chain of friends linking anyone on a 3D globe.
           </p>
           <p className="text-label text-zinc-400">
-            No account. Set it up in under a minute. ·{" "}
-            <Link href="/sample" className="text-knot-emerald underline underline-offset-4">See a sample unlock</Link>
+            No account. Under a minute. ·{" "}
+            <Link href="/sample" className="text-knot-emerald underline underline-offset-4">Try secret unlock</Link>
             {" "}·{" "}
-            <Link href="/globe-demo" className="text-sky-400 underline underline-offset-4">See a globe demo</Link>
+            <Link href="/globe-demo" className="text-sky-400 underline underline-offset-4">Explore 3D globe</Link>
           </p>
           <div className="grid sm:grid-cols-2 gap-3 text-left">
             <Link href="/create" className="group rounded-2xl border border-knot-emerald/40 bg-knot-emerald/10 p-5 space-y-2 transition hover:bg-knot-emerald/15 focus-visible:outline-2 focus-visible:outline-knot-emerald">

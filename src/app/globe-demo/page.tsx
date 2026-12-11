@@ -8,7 +8,7 @@ import type { ChainNode } from "@/components/ChainDisplay";
 import { Badge, ErrorState, Skeleton, getButtonClasses } from "@/components/ui";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase";
 
-// Seeded demo network: Nouadhibou → … → Buenos Aires. Read-only, writes nothing.
+// Seeded demo network: Nouadhibou → … → Bogotá. Read-only, writes nothing.
 const FROM = "demo101";
 const TO = "demo133";
 

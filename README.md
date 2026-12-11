@@ -47,7 +47,7 @@ Events, classrooms and meetups all have the same problem: a link shared in the r
 2. Open **"Open on a projector"** on a laptop, or show the QR on screen.
 3. Scan it with 2 or 3 phones and watch the counter. The message appears everywhere at once.
 
-No time? Open https://knotqr-live.vercel.app/globe-demo: a real shortest-path search across the seeded demo network, from Nouadhibou to Buenos Aires.
+No time? Open https://knotqr-live.vercel.app/globe-demo: a real shortest-path search across the seeded demo network, from Nouadhibou to Bogotá.
 
 To see your own chain, open `/me`, join with your name, and scan a friend's personal QR. Demo people from 40 cities are seeded (codes `demo101` to `demo140`) so chains are visible right away.
 
